@@ -9,7 +9,7 @@
 3. Скопіюйте ZIP як є до теки модів Factorio. У Windows це `%APPDATA%\Factorio\mods`.
 4. Увімкніть **Razi Protocol — український переклад** у меню модів, виберіть українську мову в налаштуваннях гри та перезапустіть Factorio.
 
-Технічний ідентифікатор мода — `razi-protocol-uk`. Код української локалі Factorio — `uk`.
+Технічний ідентифікатор мода — `razi-protocol-uk`. Гра читає українські файли з `locale/uk/`. Таку саму теку використовують Krastorio 2, Cerys і Maraxsis. [Коди мов у документації Factorio](https://wiki.factorio.com/Tutorial:Localisation).
 
 ## Зміст
 

@@ -2,13 +2,15 @@ name: GitHub Release
 
 on:
   push:
+    branches: [main]
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: publish-factorio-mod
 
 jobs:
   release:
@@ -16,18 +18,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Build and validate Factorio mod
-        run: python3 tools/build.py --tag "$GITHUB_REF_NAME"
-      - name: Publish installable ZIP
+      - name: Validate source and select release tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            python3 tools/build.py
+            tag="v$(python3 -c 'import json; print(json.load(open("info.json"))["version"])')"
+            if ! git show-ref --verify --quiet "refs/tags/$tag"; then exit 0; fi
+            if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          fi
+          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
+      - name: Build and publish the tagged source
+        if: env.RELEASE_TAG != ''
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+          git checkout --detach "refs/tags/$RELEASE_TAG"
+          python3 tools/build.py --tag "$RELEASE_TAG" --output-dir "$RUNNER_TEMP/mod"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$RUNNER_TEMP"/mod/*.zip --clobber
           else
-            gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag \
-              --title "Razi Protocol українською $GITHUB_REF_NAME" --generate-notes
+            gh release create "$RELEASE_TAG" "$RUNNER_TEMP"/mod/*.zip --verify-tag \
+              --title "Razi Protocol українською $RELEASE_TAG" --generate-notes
           fi
