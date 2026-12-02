@@ -1,0 +1,31 @@
+{
+  "name": "razi-protocol-uk",
+  "title": "Razi Protocol — український переклад",
+  "version": "1.0.0",
+  "factorio_version": "2.1",
+  "author": "Українська локалізація Razi Protocol",
+  "description": "Українські назви, описи, підказки та сюжетні тексти для встановленої збірки Razi Protocol 3.5.0.",
+  "dependencies": [
+    "base >= 2.1.25",
+    "razi-protocol >= 3.5.0",
+    "(?) upgraded-rocket-turrets",
+    "(?) Imersite-Asteroids",
+    "(?) Krastorio2-spaced-out",
+    "(?) SpidertronEnhancements",
+    "(?) aai-industry",
+    "(?) bellicos-and-aegis",
+    "(?) bzcarbon",
+    "(?) exotic-space-industries-razi",
+    "(?) lignumis",
+    "(?) maraxsis",
+    "(?) moon-eneas",
+    "(?) nulls-k2so-tweaks",
+    "(?) planet-crucible",
+    "(?) planet-muluna",
+    "(?) razi-rocket-reusability",
+    "(?) shchierbin",
+    "(?) skewer_shattered_planet"
+  ],
+  "homepage": "https://github.com/TarasLazoriv/razi-protocol-ua",
+  "contact": "https://github.com/TarasLazoriv/razi-protocol-ua/issues"
+}
