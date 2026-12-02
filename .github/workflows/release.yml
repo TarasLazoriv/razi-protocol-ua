@@ -47,5 +47,5 @@ jobs:
             gh release upload "$RELEASE_TAG" "$RUNNER_TEMP"/mod/*.zip --clobber
           else
             gh release create "$RELEASE_TAG" "$RUNNER_TEMP"/mod/*.zip --verify-tag \
-              --title "Razi Protocol українською $RELEASE_TAG" --generate-notes
+              --title "Razi Protocol - Ukrainian Translation $RELEASE_TAG" --generate-notes
           fi
